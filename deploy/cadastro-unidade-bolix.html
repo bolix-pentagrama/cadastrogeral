@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro por Unidade — Bolix | Pentagrama</title>
+<style>
+  :root {
+    --bolix-green: #a8d630;
+    --bolix-green-dark: #8eb826;
+    --bolix-purple: #4a2670;
+    --bolix-purple-dark: #361a52;
+    --gold: #d4a017;
+    --gold-light: #f5d976;
+    --bg-page: #f5f3ec;
+    --card: #ffffff;
+    --border: #e3dfd2;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --black: #0a0a0a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  /* === BANNER === */
+  .banner {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+    height: 180px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  }
+  .banner svg.waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .banner-content {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+  }
+  .banner-pent img { height: 90px; width: auto; }
+  .banner-bolix img {
+    height: 130px; width: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+  }
+
+  /* === HEADER === */
+  .title-block {
+    background: var(--card);
+    border-bottom: 3px solid var(--bolix-green);
+    padding: 24px 32px;
+  }
+  .title-block .inner { max-width: 1100px; margin: 0 auto; }
+  .title-block .badge {
+    display: inline-block;
+    background: var(--bolix-purple);
+    color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .title-block h1 {
+    margin: 0 0 6px; font-size: 24px; color: var(--bolix-purple); letter-spacing: .3px;
+  }
+  .title-block p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 16px 120px; }
+
+  /* === UNIT SELECTOR === */
+  .unit-picker {
+    background: var(--card);
+    border: 2px solid var(--bolix-purple);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(74,38,112,.10);
+  }
+  .unit-picker h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--bolix-purple);
+  }
+  .unit-picker .help {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .unit-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .unit-options label {
+    cursor: pointer;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fbfaf4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all .15s;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0;
+  }
+  .unit-options label:hover {
+    border-color: var(--bolix-green);
+    background: #f7fde6;
+  }
+  .unit-options input[type=radio] { display: none; }
+  .unit-options input[type=radio]:checked + .unit-label {
+    color: var(--bolix-purple);
+    font-weight: 700;
+  }
+  .unit-options label:has(input:checked) {
+    border-color: var(--bolix-purple);
+    background: linear-gradient(135deg, #f5eef8 0%, #fbfaf4 100%);
+    box-shadow: 0 2px 8px rgba(74,38,112,.12);
+  }
+  .unit-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .unit-options label:has(input:checked) .unit-dot {
+    border-color: var(--bolix-purple);
+    background: var(--bolix-purple);
+    box-shadow: 0 0 0 3px rgba(74,38,112,.15);
+  }
+
+  /* === FORM CONTENT (hidden until unit selected) === */
+  #form-content { display: none; }
+  body.has-unit #form-content { display: block; }
+  body.has-unit .unit-picker {
+    border-color: var(--bolix-green);
+    border-width: 1px;
+    padding: 14px 18px;
+    box-shadow: none;
+    background: linear-gradient(90deg, #f7fde6 0%, #fbfaf4 100%);
+  }
+  body.has-unit .unit-picker h2 { font-size: 13px; margin-bottom: 8px; }
+  body.has-unit .unit-picker .help { display: none; }
+
+  /* === DRAFT BAR === */
+  .draft-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: linear-gradient(90deg, #fff8e1 0%, #fffbf0 100%);
+    border: 1px solid #f0d674;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+  .draft-bar .status { flex: 1; min-width: 180px; color: #6b5a18; }
+  .draft-bar .status strong { color: #4a3d10; }
+  .draft-bar button {
+    background: #fff; border: 1px solid var(--gold); color: #6b5a18;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-weight: 600; font-family: inherit;
+  }
+  .draft-bar button:hover { background: #fff8e1; }
+  .draft-bar button.danger { border-color: #d97757; color: #a64528; }
+  .draft-bar button.danger:hover { background: #fdf0eb; }
+
+  /* === SECTIONS === */
+  details.section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 14px; overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  details.section[open] { box-shadow: 0 2px 12px rgba(74,38,112,.08); border-color: #d8d2bf; }
+  details.section > summary {
+    padding: 16px 22px; cursor: pointer; font-weight: 700; font-size: 15px;
+    color: var(--bolix-purple); background: #fbfaf4;
+    border-bottom: 1px solid transparent;
+    border-left: 4px solid var(--bolix-green);
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    user-select: none; letter-spacing: .2px;
+  }
+  details.section > summary::-webkit-details-marker { display: none; }
+  details.section > summary::after {
+    content: "▸"; color: var(--bolix-green-dark); font-size: 14px;
+    transition: transform .2s;
+  }
+  details.section[open] > summary {
+    border-bottom-color: var(--border);
+    background: linear-gradient(90deg, rgba(168,214,48,.08) 0%, #fbfaf4 100%);
+  }
+  details.section[open] > summary::after { transform: rotate(90deg); }
+  .section-body { padding: 20px 22px 24px; }
+  .subsection {
+    margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);
+  }
+  .subsection:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+  .subsection h3 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--gold); margin: 0 0 12px; font-weight: 700;
+  }
+  .branch-block {
+    background: #fbfaf4; border-radius: 8px; padding: 14px 16px;
+    margin-bottom: 14px; border-left: 3px solid var(--bolix-green);
+  }
+  .branch-block h4 {
+    margin: 0 0 10px; font-size: 13px; color: var(--bolix-purple); font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px 16px;
+  }
+  .full { grid-column: 1 / -1; }
+  label.field { display: block; font-size: 13px; color: #4a4a4a; font-weight: 500; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date],
+  input[type=url], input[type=number], textarea, select {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid var(--border); border-radius: 7px;
+    font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--bolix-green);
+    box-shadow: 0 0 0 3px rgba(168,214,48,.20);
+  }
+  textarea { min-height: 70px; resize: vertical; }
+
+  /* === ACTIONS === */
+  .actions {
+    position: sticky; bottom: 16px; margin-top: 28px;
+    background: #fff; padding: 14px 18px; border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+    display: flex; gap: 10px; justify-content: flex-end;
+    align-items: center; border: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .actions .hint { font-size: 12px; color: var(--muted); margin-right: auto; }
+  button {
+    padding: 11px 22px; border-radius: 8px; border: none;
+    font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+    transition: background .15s, transform .05s;
+  }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--bolix-purple); color: #fff; }
+  button.primary:hover { background: var(--bolix-purple-dark); }
+  button.secondary {
+    background: #fff; color: var(--bolix-purple);
+    border: 1px solid var(--bolix-purple);
+  }
+  button.secondary:hover { background: #f5eef8; }
+
+  @media (max-width: 720px) {
+    .banner { height: 130px; }
+    .banner-pent img { height: 60px; }
+    .banner-bolix img { height: 90px; }
+    .title-block { padding: 18px 20px; }
+    .title-block h1 { font-size: 19px; }
+    .grid { grid-template-columns: 1fr; }
+    .unit-options { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions .hint { text-align: center; margin: 0 0 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <svg class="waves" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a87a10" stop-opacity="0"/>
+        <stop offset="20%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="50%" stop-color="#f5d976" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#a87a10" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,80 Q200,10 450,80 T900,80 T1300,80" stroke="url(#gold-grad)" stroke-width="1.5" fill="none"/>
+    <path d="M0,120 Q200,50 450,120 T900,120 T1300,120" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".7"/>
+    <path d="M0,150 Q300,90 600,150 T1200,150" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".5"/>
+  </svg>
+  <div class="banner-content">
+    <div class="banner-pent">
+      <img src="assets/pentagrama.png" alt="Pentagrama Company">
+    </div>
+    <div class="banner-bolix">
+      <img src="assets/bolix.png" alt="Bolix Boliche">
+    </div>
+  </div>
+</div>
+
+<div class="title-block">
+  <div class="inner">
+    <span class="badge">Formulário 2 de 2 — Unidade</span>
+    <h1>Cadastro por Unidade Bolix</h1>
+    <p>Para ser preenchido pelo responsável de cada unidade. Reúne dados operacionais, valores, A&amp;B, perfil comercial e concorrência específicos da sua unidade. Selecione abaixo qual unidade você representa.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<form action="https://formsubmit.co/bolixpentagrama@gmail.com" method="POST" id="bolix-form">
+  <input type="hidden" name="_subject" value="Cadastro Bolix — Unidade" id="subj">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="_autoresponse" value="Recebemos o cadastro da sua unidade Bolix. Obrigado!">
+  <input type="text" name="_honey" style="display:none">
+
+  <div class="unit-picker">
+    <h2>Qual unidade você representa?</h2>
+    <p class="help">A escolha define o assunto do email enviado e identifica os dados na resposta.</p>
+    <div class="unit-options">
+      <label>
+        <input type="radio" name="unidade" value="Shopping Interlagos" required>
+        <span class="unit-dot"></span>
+        <span class="unit-label">Shopping Interlagos</span>
+      </label>
+      <label>
+        <input type="radio" name="unidade" value="Grand Plaza ABC" required>
+        <span class="unit-dot"></span>
+        <span class="unit-label">Grand Plaza ABC</span>
+      </label>
+      <label>
+        <input type="radio" name="unidade" value="Shopping Internacional de Guarulhos" required>
+        <span class="unit-dot"></span>
+        <span class="unit-label">Shopping Internacional de Guarulhos</span>
+      </label>
+      <label>
+        <input type="radio" name="unidade" value="Shopping Pátio Paulista" required>
+        <span class="unit-dot"></span>
+        <span class="unit-label">Shopping Pátio Paulista</span>
+      </label>
+    </div>
+  </div>
+
+  <div id="form-content">
+
+  <div class="draft-bar">
+    <span class="status" id="draft-status">Suas respostas são salvas automaticamente neste navegador.</span>
+    <button type="button" id="btn-export">Baixar rascunho</button>
+    <button type="button" id="btn-import">Carregar rascunho</button>
+    <button type="button" class="danger" id="btn-clear">Limpar tudo</button>
+  </div>
+
+  <details class="section" open>
+    <summary>1. Responsável pelo Preenchimento</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div class="full"><label class="field">Nome completo</label><input type="text" name="01_nome"></div>
+        <div><label class="field">Cargo</label><input type="text" name="01_cargo"></div>
+        <div><label class="field">Telefone / WhatsApp</label><input type="tel" name="01_telefone"></div>
+        <div><label class="field">E-mail</label><input type="email" name="01_email"></div>
+        <div><label class="field">Data de preenchimento</label><input type="date" name="01_data"></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>4. Dados Oficiais da Unidade</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div><label class="field">Nome oficial da unidade</label><input type="text" name="04_nome"></div>
+        <div class="full"><label class="field">Endereço completo do shopping</label><input type="text" name="04_end"></div>
+        <div><label class="field">Localização interna da loja</label><input type="text" name="04_loc"></div>
+        <div><label class="field">Piso / andar</label><input type="text" name="04_piso"></div>
+        <div><label class="field">Referência dentro do shopping</label><input type="text" name="04_ref"></div>
+        <div><label class="field">Telefone</label><input type="tel" name="04_tel"></div>
+        <div><label class="field">WhatsApp</label><input type="text" name="04_wpp"></div>
+        <div><label class="field">E-mail</label><input type="email" name="04_email"></div>
+        <div><label class="field">Horário de funcionamento</label><input type="text" name="04_horario"></div>
+        <div><label class="field">Metragem aproximada</label><input type="text" name="04_metr"></div>
+        <div><label class="field">Capacidade máxima da casa</label><input type="text" name="04_cap"></div>
+        <div><label class="field">Número de pistas</label><input type="number" name="04_pistas"></div>
+        <div><label class="field">Máx. pessoas jogando simultaneamente</label><input type="text" name="04_simult"></div>
+        <div><label class="field">Máx. pessoas por pista</label><input type="text" name="04_porpista"></div>
+        <div><label class="field">Possui games?</label>
+          <select name="04_games"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label class="field">Possui bar?</label>
+          <select name="04_bar"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label class="field">Possui snooker / sinuca?</label>
+          <select name="04_sn"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label class="field">Espaço para festas?</label>
+          <select name="04_festas"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label class="field">Eventos corporativos?</label>
+          <select name="04_corp"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div class="full"><label class="field">Observações específicas</label><textarea name="04_obs"></textarea></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>6. Valores do Boliche (sua unidade)</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div><label class="field">Dias úteis</label><input type="text" name="06_uteis"></div>
+        <div><label class="field">Finais de semana</label><input type="text" name="06_fds"></div>
+        <div><label class="field">Feriados</label><input type="text" name="06_feriado"></div>
+        <div><label class="field">Por hora</label><input type="text" name="06_hora"></div>
+        <div><label class="field">Por pista</label><input type="text" name="06_pista"></div>
+        <div><label class="field">Por pessoa</label><input type="text" name="06_pessoa"></div>
+        <div><label class="field">Por partida</label><input type="text" name="06_partida"></div>
+        <div><label class="field">Sapato</label><input type="text" name="06_sapato"></div>
+        <div><label class="field">Crianças</label><input type="text" name="06_criancas"></div>
+        <div><label class="field">Grupos</label><input type="text" name="06_grupos"></div>
+        <div class="full"><label class="field">Promoções específicas</label><textarea name="06_promo"></textarea></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>8. Top Alimentos e Bebidas (sua unidade)</summary>
+    <div class="section-body">
+      <div class="branch-block">
+        <h4>Top 3 alimentos mais vendidos</h4>
+        <div class="grid" style="margin-bottom:8px">
+          <div><label class="field">Alimento 1</label><input type="text" name="08_a1_nome"></div>
+          <div><label class="field">Valor</label><input type="text" name="08_a1_valor"></div>
+          <div><label class="field">Tempo médio de preparo</label><input type="text" name="08_a1_tempo"></div>
+          <div><label class="field">Possui foto?</label>
+            <select name="08_a1_foto"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+          <div><label class="field">Deve ser divulgado?</label>
+            <select name="08_a1_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+        </div>
+        <div class="grid" style="margin-bottom:8px">
+          <div><label class="field">Alimento 2</label><input type="text" name="08_a2_nome"></div>
+          <div><label class="field">Valor</label><input type="text" name="08_a2_valor"></div>
+          <div><label class="field">Tempo médio de preparo</label><input type="text" name="08_a2_tempo"></div>
+          <div><label class="field">Possui foto?</label>
+            <select name="08_a2_foto"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+          <div><label class="field">Deve ser divulgado?</label>
+            <select name="08_a2_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+        </div>
+        <div class="grid">
+          <div><label class="field">Alimento 3</label><input type="text" name="08_a3_nome"></div>
+          <div><label class="field">Valor</label><input type="text" name="08_a3_valor"></div>
+          <div><label class="field">Tempo médio de preparo</label><input type="text" name="08_a3_tempo"></div>
+          <div><label class="field">Possui foto?</label>
+            <select name="08_a3_foto"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+          <div><label class="field">Deve ser divulgado?</label>
+            <select name="08_a3_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-block">
+        <h4>Top 2 bebidas mais vendidas</h4>
+        <div class="grid" style="margin-bottom:8px">
+          <div><label class="field">Bebida 1</label><input type="text" name="08_b1_nome"></div>
+          <div><label class="field">Valor</label><input type="text" name="08_b1_valor"></div>
+          <div><label class="field">Possui foto?</label>
+            <select name="08_b1_foto"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+          <div><label class="field">Deve ser divulgada?</label>
+            <select name="08_b1_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+        </div>
+        <div class="grid">
+          <div><label class="field">Bebida 2</label><input type="text" name="08_b2_nome"></div>
+          <div><label class="field">Valor</label><input type="text" name="08_b2_valor"></div>
+          <div><label class="field">Possui foto?</label>
+            <select name="08_b2_foto"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+          <div><label class="field">Deve ser divulgada?</label>
+            <select name="08_b2_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>15. Informações Comerciais da Unidade</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div><label class="field">Dias de maior movimento</label><input type="text" name="15_max_dias"></div>
+        <div><label class="field">Horários de maior movimento</label><input type="text" name="15_max_hor"></div>
+        <div><label class="field">Dias mais fracos</label><input type="text" name="15_fracos"></div>
+        <div><label class="field">Horários que precisam de mais divulgação</label><input type="text" name="15_div"></div>
+        <div><label class="field">Público principal</label><input type="text" name="15_pub"></div>
+        <div><label class="field">Público que deseja atrair</label><input type="text" name="15_pub_atrair"></div>
+        <div class="full"><label class="field">Produto/serviço que precisa vender mais</label><input type="text" name="15_vender"></div>
+        <div class="full"><label class="field">Produto/serviço de maior margem</label><input type="text" name="15_margem"></div>
+        <div class="full"><label class="field">Produto/serviço prioritário para comunicação</label><input type="text" name="15_prior"></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>16. Concorrência e Diferenciais</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div class="full"><label class="field">Principais concorrentes da unidade</label><textarea name="16_conc"></textarea></div>
+        <div class="full"><label class="field">O que os concorrentes fazem melhor</label><textarea name="16_melhor"></textarea></div>
+        <div class="full"><label class="field">O que a Bolix faz melhor</label><textarea name="16_bolix"></textarea></div>
+        <div class="full"><label class="field">Principal diferencial da unidade</label><textarea name="16_dif"></textarea></div>
+        <div class="full"><label class="field">O que os clientes mais elogiam</label><textarea name="16_elogios"></textarea></div>
+        <div class="full"><label class="field">O que os clientes mais criticam</label><textarea name="16_critica"></textarea></div>
+        <div class="full"><label class="field">Ameaças comerciais próximas</label><textarea name="16_ameacas"></textarea></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>Observações finais (opcional)</summary>
+    <div class="section-body">
+      <div class="grid">
+        <div class="full"><label class="field">Pendências da sua unidade</label><textarea name="ZZ_pend"></textarea></div>
+        <div class="full"><label class="field">Materiais a enviar à Pentagrama</label><textarea name="ZZ_mat"></textarea></div>
+        <div class="full"><label class="field">Links importantes (drive, fotos, cardápio etc.)</label><textarea name="ZZ_links"></textarea></div>
+        <div class="full"><label class="field">Outras observações</label><textarea name="ZZ_obs"></textarea></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="actions">
+    <span class="hint">Ao enviar, suas respostas serão encaminhadas para a equipe Pentagrama por email.</span>
+    <button type="reset" class="secondary">Limpar formulário</button>
+    <button type="submit" class="primary">Enviar cadastro</button>
+  </div>
+
+  </div><!-- /#form-content -->
+</form>
+</div>
+
+<script>
+// ============================================================
+//   AUTO-SAVE + EXPORT/IMPORT — formulário "Por Unidade"
+//   - storage key inclui a unidade selecionada (drafts independentes)
+// ============================================================
+const BASE_KEY = 'bolix-cadastro-unidade-v1';
+const form = document.getElementById('bolix-form');
+const statusEl = document.getElementById('draft-status');
+const subjEl = document.getElementById('subj');
+
+function unitId() {
+  const r = form.querySelector('input[name="unidade"]:checked');
+  return r ? r.value : null;
+}
+function storageKey() {
+  const u = unitId();
+  return u ? `${BASE_KEY}::${u}` : `${BASE_KEY}::nenhuma`;
+}
+
+function serializeForm() {
+  const data = {};
+  for (const el of form.elements) {
+    if (!el.name || el.name.startsWith('_')) continue;
+    if (el.type === 'radio' && !el.checked) continue;
+    data[el.name] = el.value;
+  }
+  return data;
+}
+
+function applyData(data) {
+  Object.entries(data).forEach(([k, v]) => {
+    if (k.startsWith('_')) return;
+    const els = form.querySelectorAll(`[name="${k}"]`);
+    if (els.length === 1) {
+      els[0].value = v;
+    } else if (els.length > 1) {
+      els.forEach(el => { if (el.value === v) el.checked = true; });
+    }
+  });
+  syncUnit();
+}
+
+function fmtTime(iso) {
+  try { return new Date(iso).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+  catch { return ''; }
+}
+
+function setStatus(savedAt) {
+  if (savedAt) {
+    statusEl.innerHTML = '✓ <strong>Rascunho salvo</strong> automaticamente em ' + fmtTime(savedAt) + '.';
+  } else {
+    statusEl.textContent = 'Suas respostas são salvas automaticamente neste navegador.';
+  }
+}
+
+function saveAuto() {
+  const data = serializeForm();
+  data._savedAt = new Date().toISOString();
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(data));
+    setStatus(data._savedAt);
+  } catch (e) { console.warn('Falha ao salvar', e); }
+}
+
+function restoreAuto() {
+  try {
+    const raw = localStorage.getItem(storageKey());
+    if (!raw) { setStatus(null); return; }
+    const data = JSON.parse(raw);
+    applyData(data);
+    setStatus(data._savedAt);
+  } catch (e) {}
+}
+
+function syncUnit() {
+  const u = unitId();
+  if (u) {
+    document.body.classList.add('has-unit');
+    subjEl.value = `Cadastro Bolix — Unidade: ${u}`;
+  } else {
+    document.body.classList.remove('has-unit');
+    subjEl.value = 'Cadastro Bolix — Unidade';
+  }
+}
+
+let saveTimer;
+form.addEventListener('input', (e) => {
+  if (e.target.name === 'unidade') {
+    syncUnit();
+    restoreAuto();
+    return;
+  }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAuto, 500);
+});
+
+form.addEventListener('submit', () => {
+  const key = storageKey();
+  setTimeout(() => localStorage.removeItem(key), 1500);
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const data = serializeForm();
+  data._savedAt = new Date().toISOString();
+  data._formulario = 'Cadastro por Unidade Bolix';
+  data._unidade = unitId() || '(nenhuma)';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = (unitId() || 'sem-unidade').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  a.href = url;
+  a.download = `bolix-unidade-${slug}-rascunho-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('btn-import').addEventListener('click', () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json,.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        applyData(data);
+        saveAuto();
+        alert('Rascunho carregado com sucesso!');
+      } catch (err) { alert('Não foi possível ler o arquivo: ' + err.message); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  if (!confirm('Limpar todos os campos e apagar o rascunho salvo desta unidade?')) return;
+  const u = unitId();
+  form.reset();
+  // restore unit selection (so the user doesn't lose context)
+  if (u) {
+    const radio = form.querySelector(`input[name="unidade"][value="${u}"]`);
+    if (radio) radio.checked = true;
+  }
+  localStorage.removeItem(storageKey());
+  syncUnit();
+  setStatus(null);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  syncUnit();
+  restoreAuto();
+});
+</script>
+
+</body>
+</html>
