@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Geral da Marca — Bolix | Pentagrama</title>
+<style>
+  :root {
+    --bolix-green: #a8d630;
+    --bolix-green-dark: #8eb826;
+    --bolix-purple: #4a2670;
+    --bolix-purple-dark: #361a52;
+    --gold: #d4a017;
+    --gold-light: #f5d976;
+    --bg-page: #f5f3ec;
+    --card: #ffffff;
+    --border: #e3dfd2;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --black: #0a0a0a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  /* === BANNER === */
+  .banner {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+    height: 180px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  }
+  .banner svg.waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .banner-content {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+  }
+  .banner-pent { display: flex; align-items: center; }
+  .banner-pent img { height: 90px; width: auto; }
+  .banner-bolix { display: flex; align-items: center; }
+  .banner-bolix img {
+    height: 130px;
+    width: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+  }
+
+  /* === HEADER (titles below banner) === */
+  .title-block {
+    background: var(--card);
+    border-bottom: 3px solid var(--bolix-green);
+    padding: 24px 32px;
+  }
+  .title-block .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .title-block .badge {
+    display: inline-block;
+    background: var(--bolix-purple);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .title-block h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: var(--bolix-purple);
+    letter-spacing: .3px;
+  }
+  .title-block p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 720px;
+  }
+
+  /* === FORM WRAPPER === */
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 16px 120px;
+  }
+
+  /* === DRAFT BAR === */
+  .draft-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: linear-gradient(90deg, #fff8e1 0%, #fffbf0 100%);
+    border: 1px solid #f0d674;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+  .draft-bar .status {
+    flex: 1;
+    min-width: 180px;
+    color: #6b5a18;
+  }
+  .draft-bar .status strong { color: #4a3d10; }
+  .draft-bar button {
+    background: #fff;
+    border: 1px solid var(--gold);
+    color: #6b5a18;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .draft-bar button:hover { background: #fff8e1; }
+  .draft-bar button.danger {
+    border-color: #d97757;
+    color: #a64528;
+  }
+  .draft-bar button.danger:hover { background: #fdf0eb; }
+
+  /* === SECTIONS === */
+  details.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  details.section[open] {
+    box-shadow: 0 2px 12px rgba(74, 38, 112, .08);
+    border-color: #d8d2bf;
+  }
+  details.section > summary {
+    padding: 16px 22px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--bolix-purple);
+    background: #fbfaf4;
+    border-bottom: 1px solid transparent;
+    border-left: 4px solid var(--bolix-green);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    letter-spacing: .2px;
+  }
+  details.section > summary::-webkit-details-marker { display: none; }
+  details.section > summary::after {
+    content: "▸";
+    color: var(--bolix-green-dark);
+    font-size: 14px;
+    transition: transform .2s;
+  }
+  details.section[open] > summary {
+    border-bottom-color: var(--border);
+    background: linear-gradient(90deg, rgba(168,214,48,.08) 0%, #fbfaf4 100%);
+  }
+  details.section[open] > summary::after { transform: rotate(90deg); }
+  .section-body { padding: 20px 22px 24px; }
+  .subsection {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .subsection:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+  .subsection h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  .branch-block {
+    background: #fbfaf4;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--bolix-green);
+  }
+  .branch-block h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--bolix-purple);
+    font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px 16px;
+  }
+  .full { grid-column: 1 / -1; }
+  label {
+    display: block;
+    font-size: 13px;
+    color: #4a4a4a;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  input[type=text], input[type=email], input[type=tel], input[type=date],
+  input[type=url], input[type=number], textarea, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--bolix-green);
+    box-shadow: 0 0 0 3px rgba(168,214,48,.20);
+  }
+  textarea { min-height: 70px; resize: vertical; }
+
+  /* === ACTION BAR === */
+  .actions {
+    position: sticky;
+    bottom: 16px;
+    margin-top: 28px;
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .actions .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: auto;
+  }
+  button {
+    padding: 11px 22px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, transform .05s;
+  }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: var(--bolix-purple);
+    color: #fff;
+  }
+  button.primary:hover { background: var(--bolix-purple-dark); }
+  button.secondary {
+    background: #fff;
+    color: var(--bolix-purple);
+    border: 1px solid var(--bolix-purple);
+  }
+  button.secondary:hover { background: #f5eef8; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 720px) {
+    .banner { height: 130px; }
+    .banner-pent img { height: 60px; }
+    .banner-bolix img { height: 90px; }
+    .title-block { padding: 18px 20px; }
+    .title-block h1 { font-size: 19px; }
+    .grid { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions .hint { text-align: center; margin: 0 0 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <svg class="waves" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a87a10" stop-opacity="0"/>
+        <stop offset="20%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="50%" stop-color="#f5d976" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#a87a10" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,80 Q200,10 450,80 T900,80 T1300,80" stroke="url(#gold-grad)" stroke-width="1.5" fill="none"/>
+    <path d="M0,120 Q200,50 450,120 T900,120 T1300,120" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".7"/>
+    <path d="M0,150 Q300,90 600,150 T1200,150" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".5"/>
+  </svg>
+  <div class="banner-content">
+    <div class="banner-pent">
+      <img src="assets/pentagrama.png" alt="Pentagrama Company">
+    </div>
+    <div class="banner-bolix">
+      <img src="assets/bolix.png" alt="Bolix Boliche">
+    </div>
+  </div>
+</div>
+
+<div class="title-block">
+  <div class="inner">
+    <span class="badge">Formulário 1 de 2 — Marca</span>
+    <h1>Cadastro Geral da Marca Bolix</h1>
+    <p>Preencher uma única vez, pelo gestor responsável pela marca. Reúne informações de comunicação, atendimento, branding e operações comuns às quatro unidades. As informações específicas de cada unidade são coletadas no formulário separado <em>Cadastro por Unidade</em>.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="draft-bar">
+  <span class="status" id="draft-status">Suas respostas são salvas automaticamente neste navegador.</span>
+  <button type="button" id="btn-export">Baixar rascunho</button>
+  <button type="button" id="btn-import">Carregar rascunho</button>
+  <button type="button" class="danger" id="btn-clear">Limpar tudo</button>
+</div>
+
+<form action="https://formsubmit.co/bolixpentagrama@gmail.com" method="POST" id="bolix-form">
+  <input type="hidden" name="_subject" value="Cadastro Bolix — Marca (Geral)">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="_autoresponse" value="Recebemos seu cadastro geral da marca Bolix. Obrigado!">
+  <input type="text" name="_honey" style="display:none">
+
+<details class="section" open>
+  <summary>1. Responsável pelo Preenchimento</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div class="full"><label>Nome completo</label><input type="text" name="01_nome"></div>
+      <div><label>Cargo</label><input type="text" name="01_cargo"></div>
+      <div><label>Área</label><input type="text" name="01_area"></div>
+      <div><label>Telefone / WhatsApp</label><input type="tel" name="01_telefone"></div>
+      <div><label>E-mail</label><input type="email" name="01_email"></div>
+      <div><label>Data de preenchimento</label><input type="date" name="01_data"></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>3. Dados Gerais da Marca Bolix</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Nome oficial da marca</label><input type="text" name="03_marca_nome"></div>
+      <div><label>Razão social</label><input type="text" name="03_marca_razao"></div>
+      <div><label>CNPJ</label><input type="text" name="03_marca_cnpj"></div>
+      <div><label>Site oficial</label><input type="url" name="03_marca_site"></div>
+      <div><label>Telefone geral</label><input type="tel" name="03_marca_tel"></div>
+      <div><label>WhatsApp geral</label><input type="text" name="03_marca_whatsapp"></div>
+      <div><label>E-mail geral</label><input type="email" name="03_marca_email"></div>
+      <div class="full"><label>Descrição institucional curta</label><textarea name="03_desc_curta"></textarea></div>
+      <div class="full"><label>Descrição institucional completa</label><textarea name="03_desc_completa"></textarea></div>
+      <div class="full"><label>Tom de comunicação desejado</label><textarea name="03_tom"></textarea></div>
+      <div class="full"><label>Informações que NÃO devem ser divulgadas</label><textarea name="03_nao_divulgar"></textarea></div>
+      <div class="full"><label>Pontos de atenção na comunicação</label><textarea name="03_atencao"></textarea></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>2. Acessos das Redes Sociais</summary>
+  <div class="section-body">
+
+    <div class="subsection">
+      <h3>Instagram</h3>
+      <div class="grid">
+        <div><label>Link do perfil</label><input type="url" name="02_ig_link"></div>
+        <div><label>Usuário</label><input type="text" name="02_ig_user"></div>
+        <div><label>E-mail vinculado</label><input type="email" name="02_ig_email"></div>
+        <div><label>Senha</label><input type="text" name="02_ig_senha"></div>
+        <div><label>Telefone vinculado</label><input type="tel" name="02_ig_tel"></div>
+        <div><label>Nome da pessoa vinculada ao telefone</label><input type="text" name="02_ig_tel_pessoa"></div>
+        <div><label>Esse telefone deve ser mantido?</label>
+          <select name="02_ig_tel_manter"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Código 2FA é enviado para</label><input type="text" name="02_ig_2fa"></div>
+        <div class="full"><label>Quem possui acesso administrativo atualmente</label><textarea name="02_ig_admins"></textarea></div>
+        <div class="full"><label>Observações / pendências de acesso</label><textarea name="02_ig_obs"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Facebook</h3>
+      <div class="grid">
+        <div><label>Link da página</label><input type="url" name="02_fb_link"></div>
+        <div><label>E-mail vinculado</label><input type="email" name="02_fb_email"></div>
+        <div><label>Senha</label><input type="text" name="02_fb_senha"></div>
+        <div><label>Administrador atual</label><input type="text" name="02_fb_admin"></div>
+        <div><label>Business Manager vinculado</label><input type="text" name="02_fb_bm"></div>
+        <div><label>Telefone vinculado</label><input type="tel" name="02_fb_tel"></div>
+        <div class="full"><label>Pendências de acesso</label><textarea name="02_fb_pendencias"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>TikTok</h3>
+      <div class="grid">
+        <div><label>Link do perfil</label><input type="url" name="02_tt_link"></div>
+        <div><label>Usuário</label><input type="text" name="02_tt_user"></div>
+        <div><label>E-mail vinculado</label><input type="email" name="02_tt_email"></div>
+        <div><label>Senha</label><input type="text" name="02_tt_senha"></div>
+        <div><label>Telefone vinculado</label><input type="tel" name="02_tt_tel"></div>
+        <div><label>Autenticação em dois fatores</label><input type="text" name="02_tt_2fa"></div>
+        <div class="full"><label>Pendências</label><textarea name="02_tt_pendencias"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Google Perfil da Empresa</h3>
+      <div class="grid">
+        <div><label>A Bolix possui perfil geral?</label>
+          <select name="02_google_geral"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Cada unidade possui perfil próprio?</label>
+          <select name="02_google_unidade"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>E-mail administrador</label><input type="email" name="02_google_email"></div>
+        <div><label>Senha</label><input type="text" name="02_google_senha"></div>
+        <div><label>Telefone vinculado</label><input type="tel" name="02_google_tel"></div>
+        <div><label>Quem administra atualmente</label><input type="text" name="02_google_admin"></div>
+        <div class="full"><label>Pendências de acesso</label><textarea name="02_google_pendencias"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Outros canais</h3>
+      <div class="grid">
+        <div><label>LinkedIn</label><input type="url" name="02_linkedin"></div>
+        <div><label>YouTube</label><input type="url" name="02_youtube"></div>
+        <div><label>WhatsApp Business</label><input type="text" name="02_whatsapp"></div>
+        <div><label>Site</label><input type="url" name="02_site"></div>
+        <div class="full"><label>Outros</label><textarea name="02_outros"></textarea></div>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<details class="section">
+  <summary>5. Funcionamento do Boliche (regras gerais)</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Idade mínima para jogar</label><input type="text" name="05_idade_min"></div>
+      <div><label>Existe idade máxima ou restrição específica?</label><input type="text" name="05_idade_max"></div>
+      <div><label>Restrição por altura ou segurança?</label><input type="text" name="05_restricao"></div>
+      <div><label>Duração média do jogo</label><input type="text" name="05_duracao"></div>
+      <div><label>Formato de cobrança (hora / pista / pessoa / partida)</label><input type="text" name="05_cobranca"></div>
+      <div><label>Quantidade máxima de pessoas por pista</label><input type="text" name="05_max_pista"></div>
+      <div><label>Necessário agendamento prévio?</label>
+        <select name="05_agendamento"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div class="full"><label>Como funciona a reserva</label><textarea name="05_reserva"></textarea></div>
+      <div><label>Tolerância de atraso</label><input type="text" name="05_tolerancia"></div>
+      <div class="full"><label>Política de cancelamento</label><textarea name="05_cancelamento"></textarea></div>
+      <div><label>Sapato de boliche é obrigatório?</label>
+        <select name="05_sapato_obrig"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Motivo oficial para troca de sapato</label><input type="text" name="05_sapato_motivo"></div>
+      <div><label>Sapato está incluso no valor?</label>
+        <select name="05_sapato_incluso"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Valor do aluguel do sapato</label><input type="text" name="05_sapato_valor"></div>
+      <div><label>Uso de meia é obrigatório?</label>
+        <select name="05_meia_obrig"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>A unidade vende meia?</label>
+        <select name="05_meia_vende"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Valor da meia</label><input type="text" name="05_meia_valor"></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>6. Política Geral de Valores</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Valores são padronizados entre unidades?</label>
+        <select name="06_padrao"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Existe tabela oficial atualizada?</label>
+        <select name="06_tabela"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Onde está a tabela oficial</label><input type="text" name="06_tabela_local"></div>
+      <div><label>Quem aprova alteração de valores</label><input type="text" name="06_aprova"></div>
+      <div><label>Frequência de alteração</label><input type="text" name="06_frequencia"></div>
+    </div>
+    <p style="margin-top:14px; font-size:12px; color:var(--muted);"><em>Os valores específicos de cada unidade são preenchidos no formulário "Cadastro por Unidade".</em></p>
+  </div>
+</details>
+
+<details class="section">
+  <summary>7. Promoções e Combos</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Existem promoções ativas?</label>
+        <select name="07_promo_ativas"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>As promoções são padronizadas?</label>
+        <select name="07_promo_padrao"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Existe calendário promocional?</label>
+        <select name="07_promo_cal"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Quem aprova novas promoções</label><input type="text" name="07_promo_aprova"></div>
+    </div>
+
+    <div class="subsection">
+      <h3>Promoções atuais</h3>
+      <div class="grid">
+        <div><label>Nome da promoção</label><input type="text" name="07_promo_nome"></div>
+        <div><label>Unidade(s) válida(s)</label><input type="text" name="07_promo_unidade"></div>
+        <div class="full"><label>Descrição</label><textarea name="07_promo_desc"></textarea></div>
+        <div><label>Valor</label><input type="text" name="07_promo_valor"></div>
+        <div><label>Dias válidos</label><input type="text" name="07_promo_dias"></div>
+        <div><label>Horário válido</label><input type="text" name="07_promo_horario"></div>
+        <div><label>Data de início</label><input type="date" name="07_promo_inicio"></div>
+        <div><label>Data de término</label><input type="date" name="07_promo_fim"></div>
+        <div class="full"><label>Regras / restrições</label><textarea name="07_promo_regras"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Combos</h3>
+      <div class="grid">
+        <div><label>Combos boliche + A&B?</label>
+          <select name="07_combo_ab"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Combos para casal?</label>
+          <select name="07_combo_casal"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Combos para família?</label>
+          <select name="07_combo_familia"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Combos infantis?</label>
+          <select name="07_combo_infantil"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Combos corporativos?</label>
+          <select name="07_combo_corp"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+      </div>
+
+      <div class="branch-block" style="margin-top:14px">
+        <h4>Para cada combo</h4>
+        <div class="grid">
+          <div><label>Nome do combo</label><input type="text" name="07_combo_nome"></div>
+          <div><label>Unidade(s) válida(s)</label><input type="text" name="07_combo_unidade"></div>
+          <div class="full"><label>Itens inclusos</label><textarea name="07_combo_itens"></textarea></div>
+          <div><label>Valor</label><input type="text" name="07_combo_valor"></div>
+          <div><label>Quantidade de pessoas</label><input type="text" name="07_combo_pessoas"></div>
+          <div><label>Tempo de boliche incluso</label><input type="text" name="07_combo_tempo"></div>
+          <div class="full"><label>Regras / restrições</label><textarea name="07_combo_regras"></textarea></div>
+          <div><label>Validade</label><input type="text" name="07_combo_validade"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>8. Política de Alimentos e Bebidas</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Cardápio é padronizado?</label>
+        <select name="08_card_padrao"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Onde está o cardápio oficial</label><input type="text" name="08_card_local"></div>
+      <div><label>Preços são padronizados?</label>
+        <select name="08_preco_padrao"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Existe tabela de A&B por unidade?</label>
+        <select name="08_tabela_ab"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Frequência de alteração</label><input type="text" name="08_freq"></div>
+      <div><label>Quem aprova alterações</label><input type="text" name="08_aprova"></div>
+    </div>
+    <div class="subsection">
+      <h3>Análise geral de A&B</h3>
+      <div class="grid">
+        <div class="full"><label>Produtos com maior margem de lucro</label><textarea name="08_margem"></textarea></div>
+        <div class="full"><label>Produtos que devem ser incentivados</label><textarea name="08_incentivar"></textarea></div>
+        <div class="full"><label>Produtos que NÃO devem ser divulgados</label><textarea name="08_nao_divulgar"></textarea></div>
+        <div class="full"><label>Produtos sazonais</label><textarea name="08_sazonais"></textarea></div>
+        <div class="full"><label>Observações sobre A&B</label><textarea name="08_obs"></textarea></div>
+      </div>
+    </div>
+    <p style="margin-top:14px; font-size:12px; color:var(--muted);"><em>Os "Top 3 alimentos" e "Top 2 bebidas" de cada unidade são preenchidos no "Cadastro por Unidade".</em></p>
+  </div>
+</details>
+
+<details class="section">
+  <summary>9. Festas e Eventos</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Festas infantis?</label>
+        <select name="09_infantil"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Festas adultas?</label>
+        <select name="09_adulta"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Eventos corporativos?</label>
+        <select name="09_corp"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Confraternizações?</label>
+        <select name="09_confra"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Existe pacote padrão?</label>
+        <select name="09_pacote_padrao"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Padronização entre unidades?</label>
+        <select name="09_padr_unidades"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Existe tabela oficial de festas?</label>
+        <select name="09_tabela"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Onde está a tabela oficial</label><input type="text" name="09_tabela_local"></div>
+      <div><label>Existe material comercial de festas?</label>
+        <select name="09_material"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Responsável comercial por festas</label><input type="text" name="09_responsavel"></div>
+    </div>
+
+    <div class="subsection">
+      <h3>Dados dos pacotes</h3>
+      <div class="grid">
+        <div><label>Nome do pacote</label><input type="text" name="09_pkg_nome"></div>
+        <div><label>Unidade(s) válida(s)</label><input type="text" name="09_pkg_unidade"></div>
+        <div><label>Mínimo de pessoas</label><input type="number" name="09_pkg_min"></div>
+        <div><label>Máximo de pessoas</label><input type="number" name="09_pkg_max"></div>
+        <div><label>Tempo de evento</label><input type="text" name="09_pkg_tempo"></div>
+        <div><label>Tempo de boliche incluso</label><input type="text" name="09_pkg_boliche"></div>
+        <div class="full"><label>Alimentos inclusos</label><textarea name="09_pkg_alim"></textarea></div>
+        <div class="full"><label>Bebidas inclusas</label><textarea name="09_pkg_beb"></textarea></div>
+        <div class="full"><label>Games inclusos</label><textarea name="09_pkg_games"></textarea></div>
+        <div class="full"><label>Decoração inclusa</label><textarea name="09_pkg_dec"></textarea></div>
+        <div class="full"><label>Equipe dedicada inclusa</label><textarea name="09_pkg_equipe"></textarea></div>
+        <div class="full"><label>Itens NÃO inclusos</label><textarea name="09_pkg_nao_inc"></textarea></div>
+        <div><label>Valor</label><input type="text" name="09_pkg_valor"></div>
+        <div><label>Forma de reserva</label><input type="text" name="09_pkg_reserva"></div>
+        <div><label>Pagamento antecipado / sinal</label><input type="text" name="09_pkg_sinal"></div>
+        <div><label>Existe contrato?</label>
+          <select name="09_pkg_contrato"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div class="full"><label>Regras / restrições</label><textarea name="09_pkg_regras"></textarea></div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>10. Eventos Corporativos</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Pacote específico para empresas?</label>
+        <select name="10_pacote"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Mínimo de participantes</label><input type="number" name="10_min"></div>
+      <div><label>Máximo de participantes</label><input type="number" name="10_max"></div>
+      <div><label>Inclui boliche?</label>
+        <select name="10_boliche"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Inclui alimentação?</label>
+        <select name="10_alim"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Inclui bebidas?</label>
+        <select name="10_beb"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Inclui games?</label>
+        <select name="10_games"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Fechamento parcial da casa?</label>
+        <select name="10_fech_parcial"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Fechamento total da unidade?</label>
+        <select name="10_fech_total"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Política para escolas?</label>
+        <select name="10_escolas"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Política para condomínios?</label>
+        <select name="10_condominios"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Política para empresas parceiras?</label>
+        <select name="10_parceiras"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Quem negocia esses eventos</label><input type="text" name="10_negocia"></div>
+      <div><label>Existe PDF / apresentação comercial?</label>
+        <select name="10_pdf"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div class="full"><label>Onde está esse material</label><input type="text" name="10_pdf_local"></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>11. Games, Bar, Snooker e Outras Áreas</summary>
+  <div class="section-body">
+
+    <div class="subsection">
+      <h3>Games</h3>
+      <div class="grid">
+        <div class="full"><label>Quais unidades possuem games</label><textarea name="11_games_unid"></textarea></div>
+        <div class="full"><label>Como funciona a cobrança dos games</label><textarea name="11_games_cobranca"></textarea></div>
+        <div><label>Existe cartão, ficha ou outro sistema?</label><input type="text" name="11_games_sistema"></div>
+        <div><label>Valor médio</label><input type="text" name="11_games_valor"></div>
+        <div class="full"><label>Games mais procurados</label><textarea name="11_games_top"></textarea></div>
+        <div class="full"><label>Games com maior margem</label><textarea name="11_games_margem"></textarea></div>
+        <div class="full"><label>Games que devem ser divulgados</label><textarea name="11_games_divulgar"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Bar</h3>
+      <div class="grid">
+        <div class="full"><label>Quais unidades possuem bar</label><textarea name="11_bar_unid"></textarea></div>
+        <div><label>Cliente pode ir só ao bar sem jogar?</label>
+          <select name="11_bar_so"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Horário de funcionamento do bar</label><input type="text" name="11_bar_horario"></div>
+        <div class="full"><label>Produtos mais vendidos</label><textarea name="11_bar_top"></textarea></div>
+        <div class="full"><label>Produtos estratégicos para divulgação</label><textarea name="11_bar_div"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Snooker / Sinuca</h3>
+      <div class="grid">
+        <div class="full"><label>Quais unidades possuem snooker/sinuca</label><textarea name="11_sn_unid"></textarea></div>
+        <div><label>É cobrado à parte?</label>
+          <select name="11_sn_cobr"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Valor</label><input type="text" name="11_sn_valor"></div>
+        <div><label>Forma de cobrança</label><input type="text" name="11_sn_forma"></div>
+        <div><label>Deve ser divulgado nas redes?</label>
+          <select name="11_sn_div"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<details class="section">
+  <summary>12. Banco de Imagens e Vídeos</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Existe banco de imagens oficial?</label>
+        <select name="12_existe"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Onde está armazenado</label><input type="text" name="12_local"></div>
+      <div><label>Link da pasta</label><input type="url" name="12_link"></div>
+      <div><label>Quem possui acesso</label><input type="text" name="12_acesso"></div>
+      <div><label>Como solicitar acesso</label><input type="text" name="12_solicitar"></div>
+      <div><label>Está organizado por unidade?</label>
+        <select name="12_org"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Está atualizado?</label>
+        <select name="12_atual"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Banco de vídeos?</label>
+        <select name="12_videos"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Material profissional?</label>
+        <select name="12_prof"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Material feito por celular?</label>
+        <select name="12_celular"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Autorização de uso de imagem - clientes?</label>
+        <select name="12_auth_cli"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Autorização - colaboradores?</label>
+        <select name="12_auth_col"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Tipos de imagens disponíveis</h3>
+      <div class="grid">
+        <div><label>Pessoas jogando boliche</label><input type="text" name="12_img_jogando"></div>
+        <div><label>Crianças jogando</label><input type="text" name="12_img_criancas"></div>
+        <div><label>Famílias</label><input type="text" name="12_img_fam"></div>
+        <div><label>Casais</label><input type="text" name="12_img_casais"></div>
+        <div><label>Grupos de amigos</label><input type="text" name="12_img_grupos"></div>
+        <div><label>Festas infantis</label><input type="text" name="12_img_festa_inf"></div>
+        <div><label>Eventos corporativos</label><input type="text" name="12_img_corp"></div>
+        <div><label>Área de games</label><input type="text" name="12_img_games"></div>
+        <div><label>Bar</label><input type="text" name="12_img_bar"></div>
+        <div><label>Snooker / sinuca</label><input type="text" name="12_img_sn"></div>
+        <div><label>Alimentos</label><input type="text" name="12_img_alim"></div>
+        <div><label>Bebidas</label><input type="text" name="12_img_beb"></div>
+        <div><label>Fachada</label><input type="text" name="12_img_fachada"></div>
+        <div><label>Entrada da unidade</label><input type="text" name="12_img_entrada"></div>
+        <div><label>Equipe</label><input type="text" name="12_img_equipe"></div>
+        <div><label>Bastidores</label><input type="text" name="12_img_bast"></div>
+        <div><label>Ambiente cheio</label><input type="text" name="12_img_cheio"></div>
+        <div><label>Ambiente vazio</label><input type="text" name="12_img_vazio"></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="full"><label>O que falta fotografar com urgência</label><textarea name="12_falta"></textarea></div>
+      <div><label>Necessita produção profissional?</label>
+        <select name="12_nec_prof"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div class="full"><label>Observações sobre imagens</label><textarea name="12_obs"></textarea></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>13. Atendimento Digital</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Quem responde mensagens nas redes</label><input type="text" name="13_msg"></div>
+      <div><label>Quem responde WhatsApp</label><input type="text" name="13_wpp"></div>
+      <div><label>Existe script de atendimento?</label>
+        <select name="13_script"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Padrão de resposta para preços?</label>
+        <select name="13_pr_precos"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Padrão de resposta para reservas?</label>
+        <select name="13_pr_res"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Padrão de resposta para festas?</label>
+        <select name="13_pr_fes"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Padrão de resposta para reclamações?</label>
+        <select name="13_pr_rec"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Tempo médio de resposta</label><input type="text" name="13_tempo"></div>
+      <div><label>Horário de atendimento digital</label><input type="text" name="13_horario"></div>
+    </div>
+
+    <div class="subsection">
+      <h3>Dúvidas frequentes</h3>
+      <div class="grid">
+        <div class="full"><label>Principais dúvidas dos clientes</label><textarea name="13_duvidas"></textarea></div>
+        <div class="full"><label>Principais reclamações</label><textarea name="13_reclam"></textarea></div>
+        <div class="full"><label>Principais elogios</label><textarea name="13_elogios"></textarea></div>
+        <div class="full"><label>Perguntas que precisam de resposta padrão</label><textarea name="13_padrao"></textarea></div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>14. Cadastro e Base de Clientes</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Existe cadastro de clientes?</label>
+        <select name="14_existe"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Onde está armazenado</label><input type="text" name="14_local"></div>
+      <div><label>Quem tem acesso</label><input type="text" name="14_acesso"></div>
+      <div><label>Pode ser usado para marketing?</label>
+        <select name="14_mkt"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+      <div><label>Autorização dos clientes para contato?</label>
+        <select name="14_auth"><option value=""></option><option>Sim</option><option>Não</option></select>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Dados coletados</h3>
+      <div class="grid">
+        <div><label>Nome</label>
+          <select name="14_d_nome"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Telefone</label>
+          <select name="14_d_tel"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>E-mail</label>
+          <select name="14_d_email"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Data de nascimento</label>
+          <select name="14_d_nasc"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Empresa</label>
+          <select name="14_d_emp"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Histórico de consumo</label>
+          <select name="14_d_hist"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Unidade frequentada</label>
+          <select name="14_d_uni"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div class="full"><label>Outras observações</label><textarea name="14_d_obs"></textarea></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Bases específicas</h3>
+      <div class="grid">
+        <div><label>Aniversariantes</label>
+          <select name="14_b_ani"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Empresas</label>
+          <select name="14_b_emp"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Escolas</label>
+          <select name="14_b_esc"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Condomínios</label>
+          <select name="14_b_con"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+        <div><label>Clientes recorrentes</label>
+          <select name="14_b_rec"><option value=""></option><option>Sim</option><option>Não</option></select>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>17. Documentos e Materiais Existentes</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Cardápio</label><input type="text" name="17_cardapio"></div>
+      <div><label>Tabela de preços</label><input type="text" name="17_precos"></div>
+      <div><label>PDF de festas</label><input type="text" name="17_pdf_festas"></div>
+      <div><label>PDF corporativo</label><input type="text" name="17_pdf_corp"></div>
+      <div><label>Apresentação institucional</label><input type="text" name="17_apresentacao"></div>
+      <div><label>Regulamento</label><input type="text" name="17_regulamento"></div>
+      <div><label>Manual de atendimento</label><input type="text" name="17_manual"></div>
+      <div><label>Fotos</label><input type="text" name="17_fotos"></div>
+      <div><label>Vídeos</label><input type="text" name="17_videos"></div>
+      <div><label>Artes antigas</label><input type="text" name="17_artes"></div>
+      <div><label>Campanhas antigas</label><input type="text" name="17_campanhas"></div>
+      <div class="full"><label>Materiais que podem ser usados</label><textarea name="17_pode"></textarea></div>
+      <div class="full"><label>Materiais que NÃO devem ser usados</label><textarea name="17_nao_pode"></textarea></div>
+      <div><label>Onde estão armazenados</label><input type="text" name="17_local"></div>
+      <div><label>Quem libera acesso</label><input type="text" name="17_libera"></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>18. Responsáveis Internos</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div><label>Aprovar preços</label><input type="text" name="18_precos"></div>
+      <div><label>Aprovar promoções</label><input type="text" name="18_promo"></div>
+      <div><label>Aprovar cardápio</label><input type="text" name="18_cardapio"></div>
+      <div><label>Aprovar posts</label><input type="text" name="18_posts"></div>
+      <div><label>Aprovar campanhas</label><input type="text" name="18_camp"></div>
+      <div><label>Aprovar respostas institucionais</label><input type="text" name="18_resp"></div>
+      <div><label>Liberar acessos</label><input type="text" name="18_acessos"></div>
+      <div><label>Eventos</label><input type="text" name="18_eventos"></div>
+      <div><label>A&B</label><input type="text" name="18_ab"></div>
+      <div class="full"><label>Contato urgente para dúvidas operacionais</label><input type="text" name="18_urgente"></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>19. Cuidados de Comunicação</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div class="full"><label>Informações que NÃO devem ser divulgadas</label><textarea name="19_info"></textarea></div>
+      <div class="full"><label>Produtos que NÃO devem ser divulgados</label><textarea name="19_prod"></textarea></div>
+      <div class="full"><label>Promoções que NÃO devem ser divulgadas</label><textarea name="19_promo"></textarea></div>
+      <div class="full"><label>Cuidados com preços</label><textarea name="19_precos"></textarea></div>
+      <div class="full"><label>Cuidados com imagem de crianças</label><textarea name="19_criancas"></textarea></div>
+      <div class="full"><label>Cuidados com imagem de clientes</label><textarea name="19_clientes"></textarea></div>
+      <div class="full"><label>Cuidados com reclamações</label><textarea name="19_reclam"></textarea></div>
+      <div class="full"><label>Temas sensíveis</label><textarea name="19_sensiveis"></textarea></div>
+      <div class="full"><label>Observações importantes</label><textarea name="19_obs"></textarea></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>20. Oportunidades Imediatas</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div class="full"><label>Oportunidades comerciais a explorar</label><textarea name="20_oport"></textarea></div>
+      <div class="full"><label>Datas importantes para campanhas</label><textarea name="20_datas"></textarea></div>
+      <div class="full"><label>Eventos já agendados</label><textarea name="20_agendados"></textarea></div>
+      <div class="full"><label>Parcerias em andamento</label><textarea name="20_parcerias"></textarea></div>
+      <div class="full"><label>Produtos com potencial de divulgação imediata</label><textarea name="20_prod"></textarea></div>
+      <div class="full"><label>Unidades que precisam de mais divulgação</label><textarea name="20_unid"></textarea></div>
+      <div class="full"><label>Prioridades urgentes</label><textarea name="20_prio"></textarea></div>
+    </div>
+  </div>
+</details>
+
+<details class="section">
+  <summary>21. Observações Finais</summary>
+  <div class="section-body">
+    <div class="grid">
+      <div class="full"><label>Informações adicionais</label><textarea name="21_add"></textarea></div>
+      <div class="full"><label>Pendências</label><textarea name="21_pend"></textarea></div>
+      <div class="full"><label>Materiais a enviar</label><textarea name="21_mat"></textarea></div>
+      <div class="full"><label>Links importantes</label><textarea name="21_links"></textarea></div>
+      <div><label>Responsáveis por complementação</label><input type="text" name="21_resp"></div>
+      <div><label>Prazo para envio das informações faltantes</label><input type="date" name="21_prazo"></div>
+    </div>
+  </div>
+</details>
+
+<div class="actions">
+  <span class="hint">Ao enviar, todas as respostas serão encaminhadas para a equipe Pentagrama por email.</span>
+  <button type="reset" class="secondary">Limpar formulário</button>
+  <button type="submit" class="primary">Enviar cadastro</button>
+</div>
+
+</form>
+</div>
+
+<script>
+// ============================================================
+//   AUTO-SAVE + EXPORT/IMPORT — formulário "Marca Geral"
+// ============================================================
+const STORAGE_KEY = 'bolix-cadastro-geral-v1';
+const form = document.getElementById('bolix-form');
+const statusEl = document.getElementById('draft-status');
+
+function serializeForm() {
+  const data = {};
+  for (const el of form.elements) {
+    if (!el.name || el.name.startsWith('_')) continue;
+    data[el.name] = el.value;
+  }
+  return data;
+}
+
+function applyData(data) {
+  Object.entries(data).forEach(([k, v]) => {
+    const el = form.elements[k];
+    if (el && k !== '_savedAt') el.value = v;
+  });
+}
+
+function fmtTime(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  } catch { return ''; }
+}
+
+function setStatus(savedAt) {
+  if (savedAt) {
+    statusEl.innerHTML = '✓ <strong>Rascunho salvo</strong> automaticamente em ' + fmtTime(savedAt) + '.';
+  } else {
+    statusEl.textContent = 'Suas respostas são salvas automaticamente neste navegador.';
+  }
+}
+
+function saveAuto() {
+  const data = serializeForm();
+  data._savedAt = new Date().toISOString();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    setStatus(data._savedAt);
+  } catch (e) { console.warn('Falha ao salvar', e); }
+}
+
+function restoreAuto() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    applyData(data);
+    setStatus(data._savedAt);
+  } catch (e) {}
+}
+
+let saveTimer;
+form.addEventListener('input', () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAuto, 500);
+});
+
+form.addEventListener('submit', () => {
+  setTimeout(() => localStorage.removeItem(STORAGE_KEY), 1500);
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const data = serializeForm();
+  data._savedAt = new Date().toISOString();
+  data._formulario = 'Cadastro Geral da Marca Bolix';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bolix-cadastro-geral-rascunho-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('btn-import').addEventListener('click', () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json,.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        applyData(data);
+        saveAuto();
+        alert('Rascunho carregado com sucesso!');
+      } catch (err) {
+        alert('Não foi possível ler o arquivo: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  if (!confirm('Limpar todos os campos e apagar o rascunho salvo?')) return;
+  form.reset();
+  localStorage.removeItem(STORAGE_KEY);
+  setStatus(null);
+});
+
+document.addEventListener('DOMContentLoaded', restoreAuto);
+</script>
+
+</body>
+</html>

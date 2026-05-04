@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Oficial Bolix — Pentagrama</title>
+<style>
+  :root {
+    --bolix-green: #a8d630;
+    --bolix-green-dark: #8eb826;
+    --bolix-purple: #4a2670;
+    --bolix-purple-dark: #361a52;
+    --gold: #d4a017;
+    --gold-light: #f5d976;
+    --bg-page: #f5f3ec;
+    --card: #ffffff;
+    --border: #e3dfd2;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-page);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .banner {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+    height: 220px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  }
+  .banner svg.waves {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .banner-content {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+  }
+  .banner-pent img { height: 110px; width: auto; }
+  .banner-bolix img {
+    height: 160px; width: auto;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,.4));
+  }
+
+  .wrap {
+    flex: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 40px;
+    width: 100%;
+  }
+
+  .intro {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .intro .badge {
+    display: inline-block;
+    background: var(--bolix-purple);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .intro h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    color: var(--bolix-purple);
+    letter-spacing: .3px;
+  }
+  .intro p {
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 620px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 26px 26px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--bolix-green);
+  }
+  .card.purple::before {
+    background: var(--bolix-purple);
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(74, 38, 112, .12);
+    border-color: var(--bolix-green);
+  }
+  .card.purple:hover { border-color: var(--bolix-purple); }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    color: var(--bolix-purple);
+    line-height: 1.3;
+  }
+  .card .who {
+    font-size: 13px;
+    color: var(--bolix-green-dark);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .card.purple .who { color: var(--bolix-purple); }
+  .card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+    flex: 1;
+  }
+  .card .meta {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+    margin-bottom: 16px;
+  }
+  .card .meta strong { color: var(--text); }
+  .card .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: var(--bolix-green);
+    color: #1a1a1a;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .15s;
+  }
+  .card.purple .cta {
+    background: var(--bolix-purple);
+    color: #fff;
+  }
+  .card:hover .cta { background: var(--bolix-green-dark); }
+  .card.purple:hover .cta { background: var(--bolix-purple-dark); }
+  .card .cta::after {
+    content: "→";
+    font-size: 16px;
+    transition: transform .15s;
+  }
+  .card:hover .cta::after { transform: translateX(3px); }
+
+  .help-box {
+    background: linear-gradient(90deg, #fff8e1 0%, #fffbf0 100%);
+    border: 1px solid #f0d674;
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 13px;
+    color: #6b5a18;
+  }
+  .help-box strong { color: #4a3d10; }
+  .help-box ul { margin: 8px 0 0; padding-left: 20px; }
+  .help-box li { margin-bottom: 4px; }
+
+  footer {
+    background: #0a0a0a;
+    color: #999;
+    padding: 22px 24px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  footer strong { color: var(--gold-light); }
+
+  @media (max-width: 600px) {
+    .banner { height: 150px; }
+    .banner-pent img { height: 70px; }
+    .banner-bolix img { height: 110px; }
+    .wrap { padding: 32px 18px 24px; }
+    .intro h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <svg class="waves" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#a87a10" stop-opacity="0"/>
+        <stop offset="20%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="50%" stop-color="#f5d976" stop-opacity="1"/>
+        <stop offset="80%" stop-color="#d4a017" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#a87a10" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,80 Q200,10 450,80 T900,80 T1300,80" stroke="url(#gold-grad)" stroke-width="1.5" fill="none"/>
+    <path d="M0,120 Q200,50 450,120 T900,120 T1300,120" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".7"/>
+    <path d="M0,150 Q300,90 600,150 T1200,150" stroke="url(#gold-grad)" stroke-width="1" fill="none" opacity=".5"/>
+  </svg>
+  <div class="banner-content">
+    <div class="banner-pent">
+      <img src="assets/pentagrama.png" alt="Pentagrama Company">
+    </div>
+    <div class="banner-bolix">
+      <img src="assets/bolix.png" alt="Bolix Boliche">
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="intro">
+  <span class="badge">Cadastro Oficial</span>
+  <h1>Centralização de Informações Bolix</h1>
+  <p>Este cadastro reúne todas as informações oficiais da rede Bolix para a transferência de gestão das redes sociais, comunicação, atendimento e planejamento. Selecione abaixo qual formulário você precisa preencher.</p>
+</div>
+
+<div class="cards">
+
+  <a class="card purple" href="cadastro-geral-bolix.html">
+    <div class="card-num">Formulário 1 de 2</div>
+    <h2>Cadastro Geral da Marca</h2>
+    <div class="who">Para o gestor responsável pela marca</div>
+    <p>Reúne as informações comuns às quatro unidades: branding, redes sociais, atendimento, comunicação, base de clientes, fornecedores e responsáveis internos.</p>
+    <div class="meta">~ <strong>15 seções</strong>  ·  <strong>preenchimento único</strong>  ·  pode salvar e continuar depois</div>
+    <span class="cta">Abrir formulário geral</span>
+  </a>
+
+  <a class="card" href="cadastro-unidade-bolix.html">
+    <div class="card-num">Formulário 2 de 2</div>
+    <h2>Cadastro por Unidade</h2>
+    <div class="who">Para o responsável de cada unidade</div>
+    <p>Coleta dados específicos da sua unidade: endereço, valores, top de A&amp;B, perfil comercial e concorrência. No início, você seleciona qual unidade representa.</p>
+    <div class="meta">~ <strong>6 seções</strong>  ·  <strong>1 por unidade</strong> (4 no total)  ·  pode salvar e continuar depois</div>
+    <span class="cta">Abrir formulário da unidade</span>
+  </a>
+
+</div>
+
+<div class="help-box">
+  <strong>Dicas antes de começar:</strong>
+  <ul>
+    <li>O formulário <strong>salva automaticamente</strong> a cada digitação. Pode fechar a aba e voltar depois — suas respostas estarão lá.</li>
+    <li>Se for trocar de computador, use o botão "<strong>Baixar rascunho</strong>" para gerar um arquivo, e "<strong>Carregar rascunho</strong>" para retomar do outro lado.</li>
+    <li>Não precisa preencher tudo em uma sentada. Foque na qualidade das informações.</li>
+    <li>Em caso de dúvida sobre algum campo, deixe em branco e adicione um comentário em "Observações" no fim de cada seção.</li>
+  </ul>
+</div>
+
+</div>
+
+<footer>
+  Desenvolvido pela <strong>Pentagrama Company</strong> · Transferência de gestão Bolix · 2025
+</footer>
+
+</body>
+</html>
